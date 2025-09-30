@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANILHA LOTOMANIA 55</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            margin: 15px 0;
+            color: #333;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 10px auto;
+        }
+        .table-wrapper {
+            text-align: center;
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .title {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 311px; /* 10 células de 30px + 11 bordas de 1px */
+            height: 311px; /* Quadrado perfeito */
+            font-family: Arial, sans-serif;
+        }
+        td {
+            border: 1px solid #000;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            font-size: 12px;
+            cursor: pointer; /* Para células selecionáveis */
+        }
+        .yellow { background-color: #FFFF00; }
+        .lime { background-color: #32CD32; }
+        .navy { background-color: #000080; color: #FFFFFF; }
+        .brown { background-color: #8B4513; color: #FFFFFF; }
+        .empty { background-color: #E0E0E0; }
+        .selected {
+            background-color: #FF6666; /* Fundo vermelho claro */
+            border: 3px solid #CC0000; /* Borda vermelha escura */
+            font-weight: bold; /* Texto em negrito */
+            box-shadow: 0 0 5px rgba(0,0,0,0.3); /* Sombra suave */
+        }
+        .selected.yellow, .selected.lime {
+            color: #000000; /* Texto preto para amarelo e verde limão */
+        }
+        #counter {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        #generateButton, #exportButton, #updateResultadoButton {
+            margin-top: 10px;
+            margin-right: 10px;
+            padding: 10px 20px;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            border-radius: 4px;
+        }
+        #generateButton {
+            background-color: #4CAF50;
+            color: white;
+        }
+        #generateButton:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        #exportButton:disabled, #updateResultadoButton:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        #concursoInput, #resultadoInput {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            padding: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #000;
+            border-radius: 3px;
+        }
+        #concursoInput {
+            width: 100px;
+        }
+        #resultadoInput {
+            width: 250px;
+        }
+        .pares-info {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            margin-top: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>PLANILHA LOTOMANIA 55</h1>
+
+    <div class="container">
+        <!-- Tabela Prognóstico -->
+        <div class="table-wrapper">
+            <div class="title">Prognóstico</div>
+            <table id="prognostico">
+                <tr>
+                    <td class="yellow">01</td><td class="yellow">02</td><td class="yellow">03</td><td class="yellow">04</td><td class="yellow">05</td>
+                    <td class="yellow">06</td><td class="yellow">07</td><td class="yellow">08</td><td class="yellow">09</td><td class="yellow">10</td>
+                </tr>
+                <tr>
+                    <td class="yellow">11</td><td class="yellow">12</td><td class="yellow">13</td><td class="yellow">14</td><td class="yellow">15</td>
+                    <td class="yellow">16</td><td class="yellow">17</td><td class="yellow">18</td><td class="yellow">19</td><td class="yellow">20</td>
+                </tr>
+                <tr>
+                    <td class="yellow">21</td><td class="yellow">22</td><td class="yellow">23</td><td class="yellow">24</td><td class="yellow">25</td>
+                    <td class="lime">26</td><td class="lime">27</td><td class="lime">28</td><td class="lime">29</td><td class="lime">30</td>
+                </tr>
+                <tr>
+                    <td class="lime">31</td><td class="lime">32</td><td class="lime">33</td><td class="lime">34</td><td class="lime">35</td>
+                    <td class="lime">36</td><td class="lime">37</td><td class="lime">38</td><td class="lime">39</td><td class="lime">40</td>
+                </tr>
+                <tr>
+                    <td class="lime">41</td><td class="lime">42</td><td class="lime">43</td><td class="lime">44</td><td class="lime">45</td>
+                    <td class="lime">46</td><td class="lime">47</td><td class="lime">48</td><td class="lime">49</td><td class="lime">50</td>
+                </tr>
+                <tr>
+                    <td class="navy">51</td><td class="navy">52</td><td class="navy">53</td><td class="navy">54</td><td class="navy">55</td>
+                    <td class="navy">56</td><td class="navy">57</td><td class="navy">58</td><td class="navy">59</td><td class="navy">60</td>
+                </tr>
+                <tr>
+                    <td class="navy">61</td><td class="navy">62</td><td class="navy">63</td><td class="navy">64</td><td class="navy">65</td>
+                    <td class="navy">66</td><td class="navy">67</td><td class="navy">68</td><td class="navy">69</td><td class="navy">70</td>
+                </tr>
+                <tr>
+                    <td class="navy">71</td><td class="navy">72</td><td class="navy">73</td><td class="navy">74</td><td class="navy">75</td>
+                    <td class="brown">76</td><td class="brown">77</td><td class="brown">78</td><td class="brown">79</td><td class="brown">80</td>
+                </tr>
+                <tr>
+                    <td class="brown">81</td><td class="brown">82</td><td class="brown">83</td><td class="brown">84</td><td class="brown">85</td>
+                    <td class="brown">86</td><td class="brown">87</td><td class="brown">88</td><td class="brown">89</td><td class="brown">90</td>
+                </tr>
+                <tr>
+                    <td class="brown">91</td><td class="brown">92</td><td class="brown">93</td><td class="brown">94</td><td class="brown">95</td>
+                    <td class="brown">96</td><td class="brown">97</td><td class="brown">98</td><td class="brown">99</td><td class="brown">00</td>
+                </tr>
+            </table>
+            <div id="counter">Dezenas selecionadas: 0/55</div>
+            <button id="generateButton" disabled>Gerar Jogos</button>
+            <button id="exportButton" disabled>Exportar Jogos CSV</button>
+        </div>
+
+        <!-- Tabela Resultado Anterior -->
+        <div class="table-wrapper">
+            <div class="title" id="resultadoTitle">Resultado Anterior</div>
+            <input type="number" id="concursoInput" placeholder="Nº Concurso" min="1">
+            <br>
+            <input type="text" id="resultadoInput" placeholder="Digite 20 dezenas separadas por espaço">
+            <button id="updateResultadoButton">Atualizar Resultado</button>
+            <table id="resultadoTable">
+                <tr>
+                    <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                    <td class="yellow">06</td><td class="empty"></td><td class="empty"></td><td class="yellow">09</td><td class="empty"></td>
+                </tr>
+                <tr>
+                    <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="yellow">14</td><td class="yellow">15</td>
+                    <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                </tr>
+                <tr>
+                    <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="yellow">25</td>
+                    <td class="lime">26</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                </tr>
+                <tr>
+                    <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="lime">34</td><td class="empty"></td>
+                    <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="lime">40</td>
+                </tr>
+                <tr>
+                    <td class="lime">41</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                    <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                </tr>
+                <tr>
+                    <td class="empty"></td><td class="empty"></td><td class="navy">53</td><td class="navy">54</td><td class="empty"></td>
+                    <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="navy">60</td>
+                </tr>
+                <tr>
+                    <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                    <td class="navy">66</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                </tr>
+                <tr>
+                    <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="navy">75</td>
+                    <td class="brown">76</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="brown">80</td>
+                </tr>
+                <tr>
+                    <td class="empty"></td><td class="brown">82</td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                    <td class="empty"></td><td class="empty"></td><td class="brown">88</td><td class="brown">89</td><td class="empty"></td>
+                </tr>
+                <tr>
+                    <td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                    <td class="empty"></td><td class="brown">97</td><td class="empty"></td><td class="empty"></td><td class="empty"></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Tabela Jogo 1 -->
+        <div class="table-wrapper">
+            <div class="title">Jogo 1</div>
+            <table id="jogo1">
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></......></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+            </table>
+            <div id="paresJogo1" class="pares-info">Pares: 0</div>
+        </div>
+
+        <!-- Tabela Jogo 2 -->
+        <div class="table-wrapper">
+            <div class="title">Jogo 2</div>
+            <table id="jogo2">
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class......></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+                <tr><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>
+            </table>
+            <div id="paresJogo2" class="pares-info">Pares: 0</div>
+        </div>
+    </div>
+
+    <script>
+        const prognosticoTable = document.getElementById('prognostico');
+        const counter = document.getElementById('counter');
+        const generateButton = document.getElementById('generateButton');
+        const exportButton = document.getElementById('exportButton');
+        const concursoInput = document.getElementById('concursoInput');
+        const resultadoInput = document.getElementById('resultadoInput');
+        const updateResultadoButton = document.getElementById('updateResultadoButton');
+        const resultadoTitle = document.getElementById('resultadoTitle');
+        const resultadoTable = document.getElementById('resultadoTable');
+        let selectedDezenas = [];
+        let jogosGerados = false;
+
+        // Função para obter a classe de cor com base na dezena
+        function getColorClass(dezena) {
+            if (dezena === '00') return 'brown';
+            const num = parseInt(dezena);
+            if (num >= 1 && num <= 25) return 'yellow';
+            if (num >= 26 && num <= 50) return 'lime';
+            if (num >= 51 && num <= 75) return 'navy';
+            return 'brown';
+        }
+
+        // Função para verificar se uma dezena é par
+        function isPar(dezenaStr) {
+            if (dezenaStr === '00') return true; // 0 é par
+            const num = parseInt(dezenaStr, 10);
+            return num % 2 === 0;
+        }
+
+        // Função para carregar o último concurso salvo
+        function loadLastConcurso() {
+            const ultimoConcurso = localStorage.getItem('ultimoConcurso');
+            const ultimasDezenas = localStorage.getItem('ultimasDezenas');
+            
+            if (ultimoConcurso) {
+                concursoInput.value = ultimoConcurso;
+                resultadoTitle.textContent = `Resultado Anterior - Concurso ${ultimoConcurso}`;
+            }
+            
+            if (ultimasDezenas) {
+                const dezenas = ultimasDezenas.split(' ');
+                // Preencher a tabela com as dezenas salvas
+                resultadoTable.innerHTML = '';
+                for (let i = 0; i < 10; i++) {
+                    const row = resultadoTable.insertRow();
+                    for (let j = 0; j < 10; j++) {
+                        const cell = row.insertCell();
+                        const dezena = (i * 10 + j + 1).toString().padStart(2, '0');
+                        if (dezenas.includes(dezena)) {
+                            cell.textContent = dezena;
+                            cell.className = getColorClass(dezena);
+                        } else {
+                            cell.className = 'empty';
+                        }
+                    }
+                }
+            }
+        }
+
+        // Chamar a função ao carregar a página
+        document.addEventListener('DOMContentLoaded', loadLastConcurso);
+
+        // Atualizar título do Resultado Anterior com o número do concurso
+        concursoInput.addEventListener('input', () => {
+            const concurso = concursoInput.value.trim();
+            resultadoTitle.textContent = concurso ? `Resultado Anterior - Concurso ${concurso}` : 'Resultado Anterior';
+        });
+
+        // Atualizar tabela Resultado Anterior com novas dezenas e salvar no localStorage
+        updateResultadoButton.addEventListener('click', () => {
+            const input = resultadoInput.value.trim();
+            const dezenas = input.split(' ').filter(d => d !== '');
+
+            // Validação
+            if (dezenas.length !== 20) {
+                alert('Digite exatamente 20 dezenas separadas por espaço.');
+                return;
+            }
+
+            const validDezenas = dezenas.map(d => {
+                if (!/^\d{2}$/.test(d)) return null;
+                const num = parseInt(d);
+                return (num >= 0 && num <= 99) || d === '00' ? d : null;
+            });
+
+            if (validDezenas.includes(null)) {
+                alert('Todas as dezenas devem ser números entre 00 e 99 no formato de dois dígitos.');
+                return;
+            }
+
+            const uniqueDezenas = [...new Set(validDezenas)];
+            if (uniqueDezenas.length !== 20) {
+                alert('As dezenas não podem ser duplicadas.');
+                return;
+            }
+
+            // Salvar no localStorage
+            const concurso = concursoInput.value.trim();
+            if (concurso) {
+                localStorage.setItem('ultimoConcurso', concurso);
+            }
+            localStorage.setItem('ultimasDezenas', validDezenas.join(' '));
+
+            // Atualizar tabela Resultado Anterior
+            resultadoTable.innerHTML = '';
+            for (let i = 0; i < 10; i++) {
+                const row = resultadoTable.insertRow();
+                for (let j = 0; j < 10; j++) {
+                    const cell = row.insertCell();
+                    const dezena = (i * 10 + j + 1).toString().padStart(2, '0');
+                    if (validDezenas.includes(dezena)) {
+                        cell.textContent = dezena;
+                        cell.className = getColorClass(dezena);
+                    } else {
+                        cell.className = 'empty';
+                    }
+                }
+            }
+
+            // Limpar campo de entrada
+            resultadoInput.value = '';
+        });
+
+        // Tornar células do Prognóstico clicáveis
+        prognosticoTable.querySelectorAll('td').forEach(cell => {
+            cell.addEventListener('click', () => {
+                const dezena = cell.textContent;
+                if (selectedDezenas.includes(dezena)) {
+                    cell.classList.remove('selected');
+                    selectedDezenas = selectedDezenas.filter(d => d !== dezena);
+                } else if (selectedDezenas.length < 55) {
+                    cell.classList.add('selected');
+                    selectedDezenas.push(dezena);
+                }
+                counter.textContent = `Dezenas selecionadas: ${selectedDezenas.length}/55`;
+                generateButton.disabled = selectedDezenas.length !== 55;
+                exportButton.disabled = !jogosGerados || selectedDezenas.length !== 55;
+            });
+        });
+
+        // Função para preencher tabela de jogo
+        function fillGameTable(tableId, gameDezenas) {
+            const table = document.getElementById(tableId);
+            table.innerHTML = '';
+            for (let i = 0; i < 10; i++) {
+                const row = table.insertRow();
+                for (let j = 0; j < 10; j++) {
+                    const cell = row.insertCell();
+                    const dezena = (i * 10 + j + 1).toString().padStart(2, '0');
+                    const num = dezena === '00' ? 100 : parseInt(dezena);
+                    if (gameDezenas.includes(num)) {
+                        cell.textContent = dezena;
+                        cell.className = getColorClass(dezena);
+                    } else {
+                        cell.className = 'empty';
+                    }
+                }
+            }
+        }
+
+        // Função para contar pares em uma tabela de jogo
+        function contarParesNoJogo(tableId) {
+            let count = 0;
+            document.getElementById(tableId).querySelectorAll('td').forEach(cell => {
+                if (cell.textContent && cell.className !== 'empty') {
+                    if (isPar(cell.textContent)) count++;
+                }
+            });
+            return count;
+        }
+
+        // Gerar jogos ao clicar no botão
+        generateButton.addEventListener('click', () => {
+            if (selectedDezenas.length !== 55) return;
+
+            const dezenasNum = selectedDezenas.map(d => d === '00' ? 100 : parseInt(d)).sort((a, b) => a - b);
+            const jogo1 = dezenasNum.slice(0, 50);
+            const jogo2 = [...dezenasNum.slice(5, 55)];
+
+            fillGameTable('jogo1', jogo1);
+            fillGameTable('jogo2', jogo2);
+
+            // Atualizar contadores de pares
+            document.getElementById('paresJogo1').textContent = `Pares: ${contarParesNoJogo('jogo1')}`;
+            document.getElementById('paresJogo2').textContent = `Pares: ${contarParesNoJogo('jogo2')}`;
+
+            jogosGerados = true;
+            exportButton.disabled = false;
+        });
+
+        // Exportar jogos como CSV
+        exportButton.addEventListener('click', () => {
+            if (!jogosGerados) return;
+
+            const jogo1Dezenas = [];
+            document.getElementById('jogo1').querySelectorAll('td').forEach(cell => {
+                if (cell.textContent) jogo1Dezenas.push(cell.textContent);
+            });
+            jogo1Dezenas.sort((a, b) => (a === '00' ? 100 : parseInt(a)) - (b === '00' ? 100 : parseInt(b)));
+
+            const jogo2Dezenas = [];
+            document.getElementById('jogo2').querySelectorAll('td').forEach(cell => {
+                if (cell.textContent) jogo2Dezenas.push(cell.textContent);
+            });
+            jogo2Dezenas.sort((a, b) => (a === '00' ? 100 : parseInt(a)) - (b === '00' ? 100 : parseInt(b)));
+
+            const csvContent = [
+                `Jogo1;${jogo1Dezenas.join(';')}`,
+                `Jogo2;${jogo2Dezenas.join(';')}`
+            ].join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'jogos_lotomania.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+    </script>
+</body>
+</html>
